@@ -20,7 +20,6 @@ public class Dashboard extends JFrame {
         setLocationRelativeTo(null);
 
         setLayout(new BorderLayout());
-
         getContentPane().setBackground(AppStyle.BACKGROUND);
 
         model = new DefaultTableModel(
@@ -40,9 +39,11 @@ public class Dashboard extends JFrame {
 
         controller = new Controller(dao, model);
 
+        // SIDEBAR
         JPanel sidebar = createSidebar();
         add(sidebar, BorderLayout.WEST);
 
+        // MAIN PANEL
         JPanel mainPanel = new JPanel(new BorderLayout(15, 15));
 
         AppStyle.stylePanel(mainPanel);
@@ -57,6 +58,7 @@ public class Dashboard extends JFrame {
 
         mainPanel.add(title, BorderLayout.NORTH);
 
+        // TABLE
         table = new JTable(model);
 
         AppStyle.styleTable(table);
@@ -67,6 +69,7 @@ public class Dashboard extends JFrame {
 
         mainPanel.add(scrollPane, BorderLayout.CENTER);
 
+        // BUTTON PANEL
         JPanel buttonPanel = new JPanel(
                 new FlowLayout(FlowLayout.CENTER, 12, 10)
         );
@@ -92,7 +95,7 @@ public class Dashboard extends JFrame {
 
         add(mainPanel, BorderLayout.CENTER);
 
-        // Батырма әрекеттері
+        // BUTTON ACTIONS
         addButton.addActionListener(e -> addPassenger());
 
         editButton.addActionListener(e -> editPassenger());
@@ -101,7 +104,7 @@ public class Dashboard extends JFrame {
 
         refreshButton.addActionListener(e -> controller.load());
 
-        // Кестені жүктеу
+        // LOAD PASSENGERS
         controller.load();
     }
 
@@ -133,21 +136,32 @@ public class Dashboard extends JFrame {
         sidebar.add(Box.createVerticalStrut(40));
 
         JButton passengerButton = new JButton("Passengers");
-
         JButton componentsButton = new JButton("ComponentsPanel");
+        JButton ticketButton = new JButton("Ticket Calculator");
 
         styleMenuButton(passengerButton);
         styleMenuButton(componentsButton);
+        styleMenuButton(ticketButton);
 
         passengerButton.addActionListener(e -> controller.load());
 
-        componentsButton.addActionListener(e -> openComponentsPanel());
+        componentsButton.addActionListener(
+                e -> openComponentsPanel()
+        );
+
+        ticketButton.addActionListener(
+                e -> openTicketCalculator()
+        );
 
         sidebar.add(passengerButton);
 
         sidebar.add(Box.createVerticalStrut(15));
 
         sidebar.add(componentsButton);
+
+        sidebar.add(Box.createVerticalStrut(15));
+
+        sidebar.add(ticketButton);
 
         return sidebar;
     }
@@ -289,6 +303,103 @@ public class Dashboard extends JFrame {
         }
     }
 
+    // TICKET PRICE CALCULATOR
+    private void openTicketCalculator() {
+
+        TicketPriceCalculator calculator =
+                new TicketPriceCalculator();
+
+        JComboBox<String> ticketBox = new JComboBox<>(
+                new String[]{
+                        "Standard",
+                        "Student",
+                        "VIP"
+                }
+        );
+
+        JTextField priceField = new JTextField("10000");
+
+        JButton calculateButton =
+                new JButton("Бағаны есептеу");
+
+        JLabel resultLabel =
+                new JLabel("Билет бағасы: ");
+
+        JPanel panel = new JPanel(
+                new GridLayout(3, 2, 10, 10)
+        );
+
+        panel.add(new JLabel("Билет түрі:"));
+        panel.add(ticketBox);
+
+        panel.add(new JLabel("Бастапқы баға:"));
+        panel.add(priceField);
+
+        panel.add(calculateButton);
+        panel.add(resultLabel);
+
+        calculateButton.addActionListener(e -> {
+
+            try {
+
+                double basePrice = Double.parseDouble(
+                        priceField.getText().trim()
+                );
+
+                if (basePrice <= 0) {
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Баға нөлден үлкен болуы керек!"
+                    );
+                    return;
+                }
+
+                String selected =
+                        ticketBox.getSelectedItem().toString();
+
+                if (selected.equals("Standard")) {
+
+                    calculator.setStrategy(
+                            new StandardTicketStrategy()
+                    );
+
+                } else if (selected.equals("Student")) {
+
+                    calculator.setStrategy(
+                            new StudentTicketStrategy()
+                    );
+
+                } else {
+
+                    calculator.setStrategy(
+                            new VipTicketStrategy()
+                    );
+                }
+
+                double finalPrice =
+                        calculator.calculate(basePrice);
+
+                resultLabel.setText(
+                        String.format("Баға: %.2f ₸", finalPrice)
+                );
+
+            } catch (NumberFormatException ex) {
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Бағаны дұрыс енгізіңіз!"
+                );
+            }
+        });
+
+        JOptionPane.showMessageDialog(
+                this,
+                panel,
+                "Ticket Price Calculator",
+                JOptionPane.PLAIN_MESSAGE
+        );
+    }
+
     // COMPONENTS PANEL
     private void openComponentsPanel() {
 
@@ -311,8 +422,11 @@ public class Dashboard extends JFrame {
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(() -> {
+
             Dashboard dashboard = new Dashboard();
+
             dashboard.setVisible(true);
+
         });
     }
 }

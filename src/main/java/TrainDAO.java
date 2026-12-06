@@ -6,7 +6,7 @@ public class TrainDAO {
     public void addTrain(String number, String name) {
         String sql = "INSERT INTO trains (train_number, train_name) VALUES (?, ?)";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = DBConnection.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, number);
@@ -24,7 +24,7 @@ public class TrainDAO {
     public void showTrains() {
         String sql = "SELECT * FROM trains";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = DBConnection.getInstance().getConnection();
              Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
 
@@ -45,7 +45,7 @@ public class TrainDAO {
     public void searchTrain(int id) {
         String sql = "SELECT * FROM trains WHERE id = ?";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = DBConnection.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, id);
@@ -69,7 +69,7 @@ public class TrainDAO {
     public void updateTrain(int id, String number, String name) {
         String sql = "UPDATE trains SET train_number = ?, train_name = ? WHERE id = ?";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = DBConnection.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, number);
@@ -88,7 +88,7 @@ public class TrainDAO {
     public void deleteTrain(int id) {
         String sql = "DELETE FROM trains WHERE id = ?";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = DBConnection.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, id);

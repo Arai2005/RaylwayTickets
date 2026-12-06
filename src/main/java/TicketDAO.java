@@ -12,7 +12,7 @@ public class TicketDAO {
                 "(passenger_id, train_id, route_id, wagon_id, seat_number, price, status) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = DBConnection.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, passengerId);
@@ -35,7 +35,7 @@ public class TicketDAO {
     public void showTickets() {
         String sql = "SELECT * FROM tickets ORDER BY id";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = DBConnection.getInstance().getConnection();
              Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
 
@@ -61,7 +61,7 @@ public class TicketDAO {
     public void searchTicket(int id) {
         String sql = "SELECT * FROM tickets WHERE id = ?";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = DBConnection.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, id);
@@ -90,7 +90,7 @@ public class TicketDAO {
     public void updateTicket(int id, double price, String status) {
         String sql = "UPDATE tickets SET price = ?, status = ? WHERE id = ?";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = DBConnection.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setDouble(1, price);
@@ -110,7 +110,7 @@ public class TicketDAO {
     public void deleteTicket(int id) {
         String sql = "DELETE FROM tickets WHERE id = ?";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = DBConnection.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, id);

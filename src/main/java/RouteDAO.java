@@ -8,7 +8,7 @@ public class RouteDAO {
 
         String sql = "INSERT INTO routes (departure_city, arrival_city, departure_time, arrival_time) VALUES (?, ?, ?, ?)";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = DBConnection.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, departure);
@@ -29,7 +29,7 @@ public class RouteDAO {
     public void showRoutes() {
         String sql = "SELECT * FROM routes";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = DBConnection.getInstance().getConnection();
              Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
 
@@ -52,7 +52,7 @@ public class RouteDAO {
     public void searchRoute(int id) {
         String sql = "SELECT * FROM routes WHERE id = ?";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = DBConnection.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, id);
@@ -80,7 +80,7 @@ public class RouteDAO {
 
         String sql = "UPDATE routes SET departure_city = ?, arrival_city = ?, departure_time = ?, arrival_time = ? WHERE id = ?";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = DBConnection.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, departure);
@@ -101,7 +101,7 @@ public class RouteDAO {
     public void deleteRoute(int id) {
         String sql = "DELETE FROM routes WHERE id = ?";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = DBConnection.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, id);

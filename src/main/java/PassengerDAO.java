@@ -9,7 +9,7 @@ public class PassengerDAO {
         String sql = "INSERT INTO passengers " +
                 "(full_name, phone, passport_number) VALUES (?, ?, ?)";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = DBConnection.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, name);
@@ -28,7 +28,7 @@ public class PassengerDAO {
     public void showPassengers() {
         String sql = "SELECT * FROM passengers";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = DBConnection.getInstance().getConnection();
              Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
 
@@ -50,7 +50,7 @@ public class PassengerDAO {
     public void searchPassenger(int id) {
         String sql = "SELECT * FROM passengers WHERE id = ?";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = DBConnection.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, id);
@@ -75,7 +75,7 @@ public class PassengerDAO {
     public boolean updatePassenger(int id, String name, String phone) {
         String sql = "UPDATE passengers SET full_name=?, phone=? WHERE id=?";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = DBConnection.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, name);
@@ -94,7 +94,7 @@ public class PassengerDAO {
     public boolean deletePassenger(int id) {
         String sql = "DELETE FROM passengers WHERE id=?";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = DBConnection.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, id);
@@ -115,7 +115,7 @@ public class PassengerDAO {
 
         String sql = "SELECT * FROM passengers ORDER BY id";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = DBConnection.getInstance().getConnection();
              Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
 
