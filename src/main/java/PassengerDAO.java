@@ -6,7 +6,6 @@ public class PassengerDAO {
 
     // 1. Жолаушы қосу
     public boolean addPassenger(String name, String phone, String passport) {
-
         String sql = "INSERT INTO passengers " +
                 "(full_name, phone, passport_number) VALUES (?, ?, ?)";
 
@@ -25,9 +24,8 @@ public class PassengerDAO {
         }
     }
 
-    // 2. Барлық жолаушыларды көрсету
+    // 2. Барлық жолаушыларды шығару
     public void showPassengers() {
-
         String sql = "SELECT * FROM passengers";
 
         try (Connection conn = DBConnection.getConnection();
@@ -48,9 +46,8 @@ public class PassengerDAO {
         }
     }
 
-    // 3. Жолаушыны іздеу
+    // 3. ID бойынша жолаушы іздеу
     public void searchPassenger(int id) {
-
         String sql = "SELECT * FROM passengers WHERE id = ?";
 
         try (Connection conn = DBConnection.getConnection();
@@ -59,14 +56,11 @@ public class PassengerDAO {
             ps.setInt(1, id);
 
             try (ResultSet rs = ps.executeQuery()) {
-
                 if (rs.next()) {
-
                     System.out.println("ID: " + rs.getInt("id"));
                     System.out.println("Аты: " + rs.getString("full_name"));
                     System.out.println("Телефон: " + rs.getString("phone"));
                     System.out.println("Паспорт: " + rs.getString("passport_number"));
-
                 } else {
                     System.out.println("Жолаушы табылмады!");
                 }
@@ -77,9 +71,8 @@ public class PassengerDAO {
         }
     }
 
-    // 4. Жолаушыны өзгерту
+    // 4. Жолаушы мәліметтерін өзгерту
     public boolean updatePassenger(int id, String name, String phone) {
-
         String sql = "UPDATE passengers SET full_name=?, phone=? WHERE id=?";
 
         try (Connection conn = DBConnection.getConnection();
@@ -97,9 +90,8 @@ public class PassengerDAO {
         }
     }
 
-    // 5. Жолаушыны жою
+    // 5. Жолаушыны өшіру
     public boolean deletePassenger(int id) {
-
         String sql = "DELETE FROM passengers WHERE id=?";
 
         try (Connection conn = DBConnection.getConnection();
@@ -115,9 +107,8 @@ public class PassengerDAO {
         }
     }
 
-    // 6. GUI кестесіне жолаушыларды шығару
+    // 6. Жолаушыларды кестеге шығару
     public DefaultTableModel getPassengersTable() {
-
         DefaultTableModel model = new DefaultTableModel(
                 new String[]{"ID", "Аты-жөні", "Телефон", "Паспорт"}, 0
         );
@@ -129,7 +120,6 @@ public class PassengerDAO {
              ResultSet rs = st.executeQuery(sql)) {
 
             while (rs.next()) {
-
                 model.addRow(new Object[]{
                         rs.getInt("id"),
                         rs.getString("full_name"),
@@ -145,9 +135,8 @@ public class PassengerDAO {
         return model;
     }
 
-    // Қате хабарламасы
+    // 7. Қателерді көрсету
     private void showError(SQLException e) {
-
         JOptionPane.showMessageDialog(
                 null,
                 "Қате: " + e.getMessage(),
